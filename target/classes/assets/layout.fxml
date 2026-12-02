@@ -4,25 +4,41 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.project.Controller">
    <children>
-      <!-- Campos para ingresar los dos números -->
-      <TextField fx:id="inputNum1" layoutX="50.0" layoutY="50.0" prefHeight="40.0" prefWidth="500.0" promptText="Número 1" />
-      <TextField fx:id="inputNum2" layoutX="50.0" layoutY="110.0" prefHeight="40.0" prefWidth="500.0" promptText="Número 2" />
-
-      <!-- Botones de las 4 operaciones -->
-      <Button fx:id="btnAdd" layoutX="50.0" layoutY="180.0" mnemonicParsing="false" onAction="#actionAdd" prefHeight="40.0" prefWidth="100.0" text="+" />
-      <Button fx:id="btnSub" layoutX="183.0" layoutY="180.0" mnemonicParsing="false" onAction="#actionSub" prefHeight="40.0" prefWidth="100.0" text="-" />
-      <Button fx:id="btnMul" layoutX="316.0" layoutY="180.0" mnemonicParsing="false" onAction="#actionMul" prefHeight="40.0" prefWidth="100.0" text="*" />
-      <Button fx:id="btnDiv" layoutX="450.0" layoutY="180.0" mnemonicParsing="false" onAction="#actionDiv" prefHeight="40.0" prefWidth="100.0" text="/" />
-
-      <!-- Texto para mostrar el resultado de la operación -->
-      <Text fx:id="textResult" layoutX="50.0" layoutY="280.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Resultado: 0" textAlignment="CENTER" wrappingWidth="500.0">
+      <!-- Pantalla -->
+      <TextField fx:id="display" alignment="CENTER_RIGHT" editable="false" focusTraversable="false" layoutX="50.0" layoutY="20.0" prefHeight="50.0" prefWidth="500.0" text="0">
          <font>
-            <Font name="Lato Black" size="30.0" />
+            <Font name="System Bold" size="26.0" />
          </font>
-      </Text>
+      </TextField>
+
+      <!-- Fila 1: C y / -->
+      <Button layoutX="50.0" layoutY="90.0" onAction="#actionClear" prefHeight="50.0" prefWidth="371.0" text="C" />
+      <Button layoutX="434.0" layoutY="90.0" onAction="#actionOperator" prefHeight="50.0" prefWidth="115.0" text="/" />
+
+      <!-- Fila 2: 7 8 9 * -->
+      <Button layoutX="50.0" layoutY="150.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="7" />
+      <Button layoutX="178.0" layoutY="150.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="8" />
+      <Button layoutX="306.0" layoutY="150.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="9" />
+      <Button layoutX="434.0" layoutY="150.0" onAction="#actionOperator" prefHeight="50.0" prefWidth="115.0" text="*" />
+
+      <!-- Fila 3: 4 5 6 - -->
+      <Button layoutX="50.0" layoutY="210.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="4" />
+      <Button layoutX="178.0" layoutY="210.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="5" />
+      <Button layoutX="306.0" layoutY="210.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="6" />
+      <Button layoutX="434.0" layoutY="210.0" onAction="#actionOperator" prefHeight="50.0" prefWidth="115.0" text="-" />
+
+      <!-- Fila 4: 1 2 3 + -->
+      <Button layoutX="50.0" layoutY="270.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="1" />
+      <Button layoutX="178.0" layoutY="270.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="2" />
+      <Button layoutX="306.0" layoutY="270.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="3" />
+      <Button layoutX="434.0" layoutY="270.0" onAction="#actionOperator" prefHeight="50.0" prefWidth="115.0" text="+" />
+
+      <!-- Fila 5: 0 . = -->
+      <Button layoutX="50.0" layoutY="330.0" onAction="#actionDigit" prefHeight="50.0" prefWidth="115.0" text="0" />
+      <Button layoutX="178.0" layoutY="330.0" onAction="#actionDecimal" prefHeight="50.0" prefWidth="115.0" text="." />
+      <Button layoutX="306.0" layoutY="330.0" onAction="#actionEquals" prefHeight="50.0" prefWidth="243.0" text="=" />
    </children>
 </AnchorPane>
